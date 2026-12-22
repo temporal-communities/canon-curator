@@ -81,7 +81,7 @@
       "http://www.w3.org/2000/01/rdf-schema#label": [{"@value": "Mrs. Dalloway"}],
       "http://www.w3.org/2002/07/owl#sameAs": [
         {"@id": "https://d-nb.info/gnd/4316776-7"},
-        {"@id": "https://www.goodreads.com/book/show/841320"}
+        {"@id": "https://www.goodreads.com/work/editions/841320"}
       ],
       "https://github.com/temporal-communities/canon-curator/ontology/assumedGeolocation": [{"@id": "https://d-nb.info/standards/vocab/gnd/geographic-area-code#XA-GB"}],
       "https://github.com/temporal-communities/canon-curator/ontology/qRank": [{"@type": "http://www.w3.org/2001/XMLSchema#integer", "@value": 100}],

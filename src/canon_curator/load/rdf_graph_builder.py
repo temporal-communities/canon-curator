@@ -274,7 +274,7 @@ class RDFGraphBuilder:
 				ox.Quad(
 					iri,
 					ox.NamedNode(OWL + "sameAs"),
-					ox.NamedNode(f"https://www.goodreads.com/book/show/{base.work_goodreads_id}"),
+					ox.NamedNode(f"https://www.goodreads.com/work/editions/{base.work_goodreads_id}"),
 				)
 			)
 		return iri
