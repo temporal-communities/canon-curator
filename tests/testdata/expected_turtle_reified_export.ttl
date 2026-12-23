@@ -100,7 +100,7 @@
     dct:issued "1925" ;
     dct:title "Mrs. Dalloway" ;
     owl:sameAs <https://d-nb.info/gnd/4316776-7>,
-        <https://www.goodreads.com/book/show/841320> ;
+        <https://www.goodreads.com/work/editions/841320> ;
     canon:assumedGeolocation <https://d-nb.info/standards/vocab/gnd/geographic-area-code#XA-GB> ;
     canon:qRank 100 ;
     canon:ratingCount 362177 ;

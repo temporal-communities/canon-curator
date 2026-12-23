@@ -8,6 +8,7 @@ from rdflib import Graph
 
 from canon_curator.load import JSONLinesExporter, JSONLDExporter, TurtleExporter
 from canon_curator.load.namespaces import RDF, CANON
+from canon_curator.load.rdf_graph_builder import RDFGraphBuilder
 
 EXPECTED_JSONL_PATH = Path(__file__).parent / "testdata" / "expected_jsonlines_export.jsonl"
 EXPECTED_JSONL = EXPECTED_JSONL_PATH.read_text(encoding="utf-8")
@@ -172,3 +173,14 @@ def test_turtle_reified_export_success(expected_enriched_work_record, tmp_path):
     expected = Graph().parse(EXPECTED_TURTLE_REIFIED_PATH, format="turtle")
 
     assert produced.isomorphic(expected)
+
+
+def test_rdf_graph_links_work_to_goodreads_work_page(expected_enriched_work_record):
+    """The Goodreads ID in the input is a work ID, so the work must link to the Goodreads
+    work page, not to an edition (book/show) page with the same number."""
+    store = RDFGraphBuilder(canon_list_iri=CANON_LIST_IRI).build([expected_enriched_work_record])
+
+    work = ox.NamedNode("http://www.wikidata.org/entity/Q752584")
+    goodreads_work = ox.NamedNode("https://www.goodreads.com/work/editions/841320")
+
+    assert list(store.quads_for_pattern(work, None, goodreads_work))
